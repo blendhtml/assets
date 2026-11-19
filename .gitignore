@@ -1,5 +1,4 @@
 .idea
-/git-push.sh
-/_scripts/
-/_ai/_scripts/
 /vendor/
+/_scripts/
+/_ai/
