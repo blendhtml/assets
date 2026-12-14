@@ -4,17 +4,21 @@ window.addEventListener('DOMContentLoaded', () => {
 
         link.addEventListener('click', e => {
 
+            const href = link.getAttribute('href');
+
             e.preventDefault();
 
-            const target = document.querySelector(
-                link.getAttribute('href')
-            );
+            const target = href === '#'
+                ? null
+                : document.querySelector(href);
 
-            if (!target) return;
+            if (href !== '#' && !target) return;
 
-            const start = window.pageYOffset;
+            const start = window.scrollY;
 
-            const end = target.offsetTop;
+            const end = target
+                ? target.getBoundingClientRect().top + window.scrollY
+                : 0;
 
             const distance = end - start;
 
